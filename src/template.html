@@ -6,19 +6,13 @@
     <title>Todo List</title>
   </head>
   <body>
+    <button id="note-button">Create Note</button>
     <div id="container">
       <template id="empty-card-template">
         <div class="card">
-          <input type="text" id="title" placeholder="Title" />
-          <textarea name="" id="text"></textarea>
-          <input type="datetime-local" min="2025-01-01T01:00:00" />
-        </div>
-      </template>
-      <template id="filled-card-template">
-        <div class="card">
-          <h2></h2>
-          <p></p>
-          <time></time>
+          <input type="text" class="title" placeholder="Title" />
+          <textarea name="" class="text"></textarea>
+          <input type="datetime-local" min="2025-01-01T01:00:00" class="date" />
         </div>
       </template>
     </div>

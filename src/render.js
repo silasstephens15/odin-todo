@@ -1,6 +1,5 @@
 const $container = document.querySelector("#container");
 const $emptyTemplate = document.querySelector("#empty-card-template");
-const $filledTemplate = document.querySelector("#filled-card-template");
 
 function renderEmptyCard(instance) {
   const $emptyCard = $emptyTemplate.content
@@ -15,23 +14,28 @@ function renderEmptyCard(instance) {
   $container.appendChild($emptyCard);
 }
 
-function renderFilledCard(instance) {
-  const $currentCard = document.querySelector(`#${instance.id}`);
-  $currentCard.innerHTML = "";
-
-  const $filledCard = $filledTemplate.content.cloneNode(true);
-  const $title = $filledCard.querySelector("h2");
-  $title.textContent = instance.title;
-  const $description = $filledCard.querySelector("p");
-  $description.textContent = instance.description;
-  const $date = $filledCard.querySelector("time");
-  $date.textContent = instance.dueDate;
-  if (instance.checkList) {
-    const $checklist = document.createElement("checkbox");
-    $filledCard.appendChild($checklist);
+function renderFilledCard($target, instance) {
+  const $card = $target.parentNode;
+  switch (true) {
+    case $target.classList.contains("title"):
+      const $title = document.createElement("h2");
+      $title.textContent = $target.value;
+      instance.title = $target.value;
+      $card.prepend($title);
+      break;
+    case $target.classList.contains("text"):
+      const $text = document.createElement("p");
+      $text.textContent = $target.value;
+      instance.description = $target.value;
+      $target.insertAdjacentElement("afterend", $text);
+      break;
+    case $target.classList.contains("date"):
+      const $date = document.createElement("date");
+      $date.textContent = $target.value;
+      instance.dueDate = $target.value;
+      $target.insertAdjacentElement("afterend", $date);
   }
-
-  $currentCard.appendChild($filledCard);
+  $target.remove();
 }
 
 export { renderEmptyCard, renderFilledCard };
