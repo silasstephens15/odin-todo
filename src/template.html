@@ -5,5 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Todo List</title>
   </head>
-  <body></body>
+  <body>
+    <div id="container">
+      <template id="empty-card-template">
+        <div class="card">
+          <input type="text" id="title" placeholder="Title" />
+          <textarea name="" id="text"></textarea>
+          <input type="datetime-local" min="2025-01-01T01:00:00" />
+        </div>
+      </template>
+      <template id="filled-card-template">
+        <div class="card">
+          <h2></h2>
+          <p></p>
+          <time></time>
+        </div>
+      </template>
+    </div>
+  </body>
 </html>
