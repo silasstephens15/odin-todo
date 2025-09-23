@@ -1,5 +1,6 @@
 const $container = document.querySelector("#container");
 const $emptyTemplate = document.querySelector("#empty-card-template");
+const $filledTemplate = document.querySelector("#filled-card-template");
 
 function renderEmptyCard(instance) {
   const $emptyCard = $emptyTemplate.content
@@ -38,4 +39,17 @@ function renderFilledCard($target, instance) {
   $target.remove();
 }
 
-export { renderEmptyCard, renderFilledCard };
+function renderFromStorage(instance) {
+  const $card = $filledTemplate.content.querySelector("div").cloneNode(true);
+  $card.id = instance.id;
+  const $title = $card.querySelector("h2");
+  $title.textContent = instance.title;
+  const $text = $card.querySelector("p");
+  $text.textContent = instance.description;
+  const $date = $card.querySelector("date");
+  $date.textContent = instance.dueDate;
+
+  $container.appendChild($card);
+}
+
+export { renderEmptyCard, renderFilledCard, renderFromStorage };
