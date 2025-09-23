@@ -37,3 +37,15 @@ document.addEventListener("change", (e) => {
   renderFilledCard(e.target, note);
   updateStorage(reminders);
 });
+const $container = document.querySelector("#container");
+$container.addEventListener("click", (e) => {
+  if (e.target.classList.contains("delete")) {
+    for (let i = 0; i < reminders.length; i++) {
+      if (reminders[i].id === e.target.parentNode.id) {
+        reminders.splice(i, 1);
+      }
+    }
+    e.target.parentNode.remove();
+    updateStorage(reminders);
+  }
+});
