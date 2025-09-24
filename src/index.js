@@ -1,5 +1,10 @@
 import "./styles.css";
-import { renderEmptyCard, renderFilledCard, renderFromStorage } from "./render";
+import {
+  renderEmptyCard,
+  renderFilledCard,
+  renderFromStorage,
+  renderProjects,
+} from "./render";
 import { storageAvailable, updateStorage } from "./storage";
 
 let projects = { default: [] };
@@ -12,6 +17,7 @@ if (storageAvailable("localStorage")) {
     for (let i = 0; i < projects[project].length; i++) {
       renderFromStorage(projects[project][i]);
     }
+    renderProjects(projects);
   }
 }
 
@@ -25,6 +31,13 @@ class Note {
 
 document.addEventListener("click", (e) => {
   const $popup = document.querySelector("dialog");
+  if (Object.keys(projects).includes(e.target.textContent)) {
+    $container.innerHTML = "";
+    project = e.target.textContent;
+    for (let i = 0; i < projects[project].length; i++) {
+      renderFromStorage(projects[project][i]);
+    }
+  }
   switch (e.target.id) {
     case "note-button":
       const note = new Note(false);
@@ -39,6 +52,7 @@ document.addEventListener("click", (e) => {
       project = document.querySelector("#new-project-input").value;
       projects[project] = [];
       $popup.close();
+      renderProjects(projects);
       break;
     case "close-modal":
       $popup.close();

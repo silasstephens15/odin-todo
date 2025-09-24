@@ -52,4 +52,16 @@ function renderFromStorage(instance) {
   $container.appendChild($card);
 }
 
-export { renderEmptyCard, renderFilledCard, renderFromStorage };
+function renderProjects(projects) {
+  const $left = document.querySelector(".projects");
+  $left.innerHTML = "";
+  const projectKeys = Object.keys(projects);
+  for (let i = 0; i < projectKeys.length; i++) {
+    const $button = document.createElement("button");
+    $button.classList.add("project");
+    $button.textContent = projectKeys[i];
+    $left.prepend($button);
+  }
+}
+
+export { renderEmptyCard, renderFilledCard, renderFromStorage, renderProjects };
