@@ -4,6 +4,7 @@ import { storageAvailable, updateStorage } from "./storage";
 
 let projects = { default: [] };
 let project = "default";
+const $container = document.querySelector("#container");
 
 if (storageAvailable("localStorage")) {
   if (localStorage.getItem("projects") !== null) {
@@ -22,13 +23,29 @@ class Note {
   }
 }
 
-const $createNoteButton = document.querySelector("#note-button");
-$createNoteButton.addEventListener("click", () => {
-  const note = new Note(false);
-  projects[project].push(note);
-  renderEmptyCard(note);
+document.addEventListener("click", (e) => {
+  const $popup = document.querySelector("dialog");
+  switch (e.target.id) {
+    case "note-button":
+      const note = new Note(false);
+      projects[project].push(note);
+      renderEmptyCard(note);
+      break;
+    case "project-button":
+      $popup.showModal();
+      break;
+    case "add-project":
+      e.preventDefault();
+      project = document.querySelector("#new-project-input").value;
+      projects[project] = [];
+      $popup.close();
+      break;
+    case "close-modal":
+      $popup.close();
+      break;
+  }
 });
-document.addEventListener("change", (e) => {
+$container.addEventListener("change", (e) => {
   let note = {};
   for (let i = 0; i < projects[project].length; i++) {
     if (projects[project][i].id === e.target.parentNode.id) {
@@ -38,7 +55,7 @@ document.addEventListener("change", (e) => {
   renderFilledCard(e.target, note);
   updateStorage(projects);
 });
-const $container = document.querySelector("#container");
+
 $container.addEventListener("click", (e) => {
   if (e.target.classList.contains("delete")) {
     for (let i = 0; i < projects[project].length; i++) {

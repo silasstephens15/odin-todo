@@ -6,6 +6,15 @@
     <title>Todo List</title>
   </head>
   <body>
+    <div class="left">
+      <button id="project-button">Create New Project</button>
+      <dialog>
+        <label for="new-project-input">New Project:</label>
+        <input type="text" id="new-project-input" />
+        <button id="add-project" type="submit">Add</button>
+        <button id="close-modal">Close</button>
+      </dialog>
+    </div>
     <button id="note-button">Create Note</button>
     <div id="container">
       <template id="empty-card-template">
