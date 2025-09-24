@@ -57,10 +57,16 @@ function renderProjects(projects) {
   $left.innerHTML = "";
   const projectKeys = Object.keys(projects);
   for (let i = 0; i < projectKeys.length; i++) {
+    const $buttonContainer = document.createElement("div");
     const $button = document.createElement("button");
+    const $delete = document.createElement("button");
+    $delete.textContent = "Delete";
+    $delete.id = projectKeys[i];
     $button.classList.add("project");
     $button.textContent = projectKeys[i];
-    $left.prepend($button);
+    $buttonContainer.appendChild($button);
+    $buttonContainer.appendChild($delete);
+    $left.prepend($buttonContainer);
   }
 }
 

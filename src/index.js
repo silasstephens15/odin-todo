@@ -38,6 +38,15 @@ document.addEventListener("click", (e) => {
       renderFromStorage(projects[project][i]);
     }
   }
+  if (
+    Object.keys(projects).includes(e.target.id) &&
+    Object.keys(projects).length > 1
+  ) {
+    delete projects[e.target.id];
+    $container.innerHTML = "";
+    updateStorage(projects);
+    renderProjects(projects);
+  }
   switch (e.target.id) {
     case "note-button":
       const note = new Note(false);
@@ -53,6 +62,7 @@ document.addEventListener("click", (e) => {
       projects[project] = [];
       $popup.close();
       renderProjects(projects);
+      updateStorage(projects);
       break;
     case "close-modal":
       $popup.close();
