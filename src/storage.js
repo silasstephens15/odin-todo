@@ -17,9 +17,9 @@ function storageAvailable(type) {
   }
 }
 
-function updateStorage(reminders) {
+function updateStorage(projects) {
   if (storageAvailable("localStorage")) {
-    localStorage.setItem("reminders", JSON.stringify(reminders));
+    localStorage.setItem("projects", JSON.stringify(projects));
   }
 }
 
