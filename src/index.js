@@ -45,6 +45,11 @@ document.addEventListener("click", (e) => {
   if (Object.keys(projects).includes(e.target.textContent)) {
     $container.innerHTML = "";
     project = e.target.textContent;
+    const $buttons = document.querySelectorAll(".project");
+    for (let i = 0; i < $buttons.length; i++) {
+      $buttons[i].style["background-color"] = "var(--indigo)";
+    }
+    e.target.style["background-color"] = "var(--blue)";
     for (let i = 0; i < projects[project].length; i++) {
       renderFromStorage(projects[project][i]);
     }
@@ -63,7 +68,13 @@ document.addEventListener("click", (e) => {
   switch (e.target.id) {
     case "note-button":
       const note = new Note(false);
-      projects[project].push(note);
+      if (Object.keys(projects).includes(project)) {
+        projects[project].push(note);
+      } else {
+        project = Object.keys(projects)[0];
+        projects[project].push(note);
+        updateStorage(projects);
+      }
       renderEmptyCard(note);
       break;
     case "project-button":
