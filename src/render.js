@@ -12,7 +12,7 @@ function renderEmptyCard(instance) {
   const $text = $emptyCard.querySelector("textarea");
   $text.removeAttribute("id");
 
-  $container.appendChild($emptyCard);
+  $container.prepend($emptyCard);
 }
 
 function renderFilledCard($target, instance) {
@@ -49,7 +49,7 @@ function renderFromStorage(instance) {
   const $date = $card.querySelector("date");
   $date.textContent = instance.dueDate;
 
-  $container.appendChild($card);
+  $container.prepend($card);
 }
 
 function renderProjects(projects) {

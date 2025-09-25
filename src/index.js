@@ -14,9 +14,17 @@ const $container = document.querySelector("#container");
 if (storageAvailable("localStorage")) {
   if (localStorage.getItem("projects") !== null) {
     projects = JSON.parse(localStorage.getItem("projects"));
+    if (Object.keys(projects).length === 0) {
+      projects["default"] = [];
+    } else {
+      project = Object.keys(projects)[0];
+    }
     for (let i = 0; i < projects[project].length; i++) {
       renderFromStorage(projects[project][i]);
     }
+    renderProjects(projects);
+  } else {
+    projects = { default: [] };
     renderProjects(projects);
   }
 }
@@ -28,6 +36,9 @@ class Note {
     this.id = "a" + crypto.randomUUID();
   }
 }
+const $createNoteButton = document.createElement("button");
+$createNoteButton.id = "note-button";
+$createNoteButton.textContent = "Create Note";
 
 document.addEventListener("click", (e) => {
   const $popup = document.querySelector("dialog");
@@ -37,6 +48,7 @@ document.addEventListener("click", (e) => {
     for (let i = 0; i < projects[project].length; i++) {
       renderFromStorage(projects[project][i]);
     }
+    $container.appendChild($createNoteButton);
   }
   if (
     Object.keys(projects).includes(e.target.id) &&
@@ -46,6 +58,7 @@ document.addEventListener("click", (e) => {
     $container.innerHTML = "";
     updateStorage(projects);
     renderProjects(projects);
+    $container.appendChild($createNoteButton);
   }
   switch (e.target.id) {
     case "note-button":
