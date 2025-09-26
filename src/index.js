@@ -48,8 +48,10 @@ document.addEventListener("click", (e) => {
     const $buttons = document.querySelectorAll(".project");
     for (let i = 0; i < $buttons.length; i++) {
       $buttons[i].style["background-color"] = "var(--indigo)";
+      $buttons[i].style["color"] = "var(--mint)";
     }
     e.target.style["background-color"] = "var(--blue)";
+    e.target.style["color"] = "var(--indigo)";
     for (let i = 0; i < projects[project].length; i++) {
       renderFromStorage(projects[project][i]);
     }
