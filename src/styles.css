@@ -87,3 +87,15 @@ textarea {
   border-radius: 4px;
   padding: 4px;
 }
+
+dialog {
+  margin: auto;
+  background-color: var(--moonstone);
+  border-color: var(--indigo);
+  color: var(--indigo);
+}
+
+hr {
+  color: var(--indigo);
+  margin: 8px;
+}
