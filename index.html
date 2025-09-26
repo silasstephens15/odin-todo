@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+  <script defer src="main.js"></script></head>
+  <body>
+    <div class="header">
+      <h1>Reminder App</h1>
+      <p>An example reminder app</p>
+    </div>
+    <div class="left">
+      <button id="upcoming">Upcoming Reminders</button>
+      <hr />
+      <div class="projects"></div>
+      <button id="project-button">Create New Project</button>
+      <dialog>
+        <label for="new-project-input">New Project:</label>
+        <input type="text" id="new-project-input" />
+        <button id="add-project" type="submit">Add</button>
+        <button id="close-modal">Close</button>
+      </dialog>
+    </div>
+
+    <div id="container">
+      <template id="empty-card-template">
+        <div class="card">
+          <input type="text" class="title" placeholder="Title" />
+          <textarea name="" class="text"></textarea>
+          <input type="datetime-local" min="2025-01-01T01:00:00" class="date" />
+          <button class="delete">Delete</button>
+        </div>
+      </template>
+      <template id="filled-card-template">
+        <div class="card">
+          <h2></h2>
+          <p></p>
+          <date></date>
+          <button class="delete">Delete</button>
+        </div>
+      </template>
+    </div>
+  </body>
+</html>
