@@ -6,10 +6,12 @@ import {
   renderProjects,
 } from "./render";
 import { storageAvailable, updateStorage } from "./storage";
+import { findUpcomingReminders } from "./utilities";
 
 let projects = { default: [] };
 let project = "default";
 const $container = document.querySelector("#container");
+let upcomingReminders = [];
 
 if (storageAvailable("localStorage")) {
   if (localStorage.getItem("projects") !== null) {
@@ -18,6 +20,7 @@ if (storageAvailable("localStorage")) {
       projects["default"] = [];
     } else {
       project = Object.keys(projects)[0];
+      upcomingReminders = findUpcomingReminders(projects);
     }
     for (let i = 0; i < projects[project].length; i++) {
       renderFromStorage(projects[project][i]);
