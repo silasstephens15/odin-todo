@@ -8,6 +8,7 @@ function findUpcomingReminders(projects) {
         const dueDate = Date.parse(projects[project][j].dueDate);
         if (dueDate - localTime < 86400000) {
           upcomingReminders.push(projects[project][j]);
+          upcomingReminders[upcomingReminders.length - 1].key = project;
         }
       }
     }
